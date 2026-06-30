@@ -800,7 +800,6 @@ class AppCoordinator: AppCoordinatorProtocol, AuthenticationFlowCoordinatorDeleg
                 case .forceLogout:
                     stateMachine.processEvent(.signOut(isSoft: false, disableAppLock: true))
                 case .lockApp:
-                    print("AppCoordinator: Locking app")
                     appLockFlowCoordinator.lockManually()
                 }
             }

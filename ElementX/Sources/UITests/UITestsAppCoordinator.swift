@@ -853,7 +853,8 @@ class MockScreen: Identifiable {
                                                                                                analytics: analytics,
                                                                                                userIndicatorController: UserIndicatorControllerMock(),
                                                                                                notificationManager: NotificationManagerMock(),
-                                                                                               stateMachineFactory: StateMachineFactory()))
+                                                                                               stateMachineFactory: StateMachineFactory()),
+                                                          appLockService: AppLockServiceMock.mock(pinCode: "2222"))
             
             flowCoordinator.start()
             

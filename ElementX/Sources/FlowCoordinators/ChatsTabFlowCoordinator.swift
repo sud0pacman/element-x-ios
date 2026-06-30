@@ -25,6 +25,7 @@ enum ChatsTabFlowCoordinatorAction {
 class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
     private let navigationSplitCoordinator: NavigationSplitCoordinator
     private let flowParameters: CommonFlowParameters
+    let appLockService: AppLockServiceProtocol
     
     private var userSession: UserSessionProtocol {
         flowParameters.userSession
@@ -57,7 +58,9 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
     
     init(isNewLogin: Bool,
          navigationSplitCoordinator: NavigationSplitCoordinator,
-         flowParameters: CommonFlowParameters) {
+         flowParameters: CommonFlowParameters,
+         appLockService: AppLockServiceProtocol) {
+        self.appLockService = appLockService
         stateMachine = flowParameters.stateMachineFactory.makeChatsTabFlowStateMachine()
         self.navigationSplitCoordinator = navigationSplitCoordinator
         self.flowParameters = flowParameters
@@ -389,7 +392,8 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                                                          appSettings: flowParameters.appSettings,
                                                          analyticsService: flowParameters.analytics,
                                                          notificationManager: flowParameters.notificationManager,
-                                                         userIndicatorController: flowParameters.userIndicatorController)
+                                                         userIndicatorController: flowParameters.userIndicatorController,
+                                                         appLockService: appLockService)
         let coordinator = HomeScreenCoordinator(parameters: parameters)
         
         coordinator.actions

@@ -57,11 +57,13 @@ struct HomeScreen: View {
                 .buttonStyle(.borderless)
         }
         
-        ToolbarItem(placement: .navigationBarLeading) {
-            Button {
-                context.send(viewAction: .lockApp)
-            } label: {
-                Image(systemName: "lock.open.fill")
+        if context.viewState.isAppLockEnabled {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button {
+                    context.send(viewAction: .lockApp)
+                } label: {
+                    Image(systemName: "lock.open.fill")
+                }
             }
         }
         
@@ -235,6 +237,7 @@ struct HomeScreen_Previews: PreviewProvider, TestablePreview {
                                    appSettings: .volatile(),
                                    analyticsService: AnalyticsServiceMock(.init()),
                                    notificationManager: NotificationManagerMock(),
-                                   userIndicatorController: UserIndicatorControllerMock())
+                                   userIndicatorController: UserIndicatorControllerMock(),
+                                   appLockService: AppLockServiceMock.mock(pinCode: "2222"))
     }
 }

@@ -20,6 +20,7 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
     private let appSettings: AppSettings
     private let notificationManager: NotificationManagerProtocol
     private let userIndicatorController: UserIndicatorControllerProtocol
+    private let appLockService: AppLockServiceProtocol
     
     private let roomSummaryProvider: RoomSummaryProviderProtocol?
     
@@ -34,12 +35,14 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
          appSettings: AppSettings,
          analyticsService: AnalyticsServiceProtocol,
          notificationManager: NotificationManagerProtocol,
-         userIndicatorController: UserIndicatorControllerProtocol) {
+         userIndicatorController: UserIndicatorControllerProtocol,
+         appLockService: AppLockServiceProtocol) {
         self.userSession = userSession
         self.analyticsService = analyticsService
         self.appSettings = appSettings
         self.notificationManager = notificationManager
         self.userIndicatorController = userIndicatorController
+        self.appLockService = appLockService
         
         spaceFilterSubject = CurrentValueSubject<SpaceServiceFilter?, Never>(nil)
         
@@ -142,6 +145,15 @@ class HomeScreenViewModel: HomeScreenViewModelType, HomeScreenViewModelProtocol 
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
             .weakAssign(to: \.state.hideInviteAvatars, on: self)
+            .store(in: &cancellables)
+        
+        // This code works to get the actual state when the app is first opened.
+        state.isAppLockEnabled = appLockService.isEnabled
+        
+        // This code work to real time changing
+        appLockService.isEnabledPublisher
+            .receive(on: DispatchQueue.main)
+            .weakAssign(to: \.state.isAppLockEnabled, on: self)
             .store(in: &cancellables)
         
         spaceFilterSubject

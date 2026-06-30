@@ -258,7 +258,8 @@ struct HomeScreenRoomCell_Previews: PreviewProvider, TestablePreview {
                                    appSettings: .volatile(),
                                    analyticsService: AnalyticsServiceMock(.init()),
                                    notificationManager: NotificationManagerMock(),
-                                   userIndicatorController: UserIndicatorControllerMock())
+                                   userIndicatorController: UserIndicatorControllerMock(),
+                                   appLockService: AppLockServiceMock.mock(pinCode: "2222"))
     }
     
     static func makeRoom(lastMessageState: RoomSummary.LastMessageState) -> HomeScreenRoom {

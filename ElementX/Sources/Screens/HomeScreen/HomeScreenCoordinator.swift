@@ -17,6 +17,7 @@ struct HomeScreenCoordinatorParameters {
     let analyticsService: AnalyticsServiceProtocol
     let notificationManager: NotificationManagerProtocol
     let userIndicatorController: UserIndicatorControllerProtocol
+    let appLockService: AppLockServiceProtocol
 }
 
 enum HomeScreenCoordinatorAction {
@@ -56,7 +57,7 @@ final class HomeScreenCoordinator: CoordinatorProtocol {
                                         appSettings: parameters.appSettings,
                                         analyticsService: parameters.analyticsService,
                                         notificationManager: parameters.notificationManager,
-                                        userIndicatorController: parameters.userIndicatorController)
+                                        userIndicatorController: parameters.userIndicatorController, appLockService: parameters.appLockService)
         bugReportService = parameters.bugReportService
         
         viewModel.actions
