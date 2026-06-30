@@ -57,6 +57,14 @@ struct HomeScreen: View {
                 .buttonStyle(.borderless)
         }
         
+        ToolbarItem(placement: .navigationBarLeading) {
+            Button {
+                context.send(viewAction: .lockApp)
+            } label: {
+                Image(systemName: "lock.open.fill")
+            }
+        }
+        
         ToolbarItem(placement: .primaryAction) {
             if #available(iOS 26, *) {
                 newRoomButton

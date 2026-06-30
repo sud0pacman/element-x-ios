@@ -19,6 +19,7 @@ enum ChatsTabFlowCoordinatorAction {
     case showCallScreen(roomProxy: JoinedRoomProxyProtocol, isVoiceCall: Bool)
     case hideCallScreenOverlay
     case logout
+    case lockApp
 }
 
 class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
@@ -429,11 +430,17 @@ class ChatsTabFlowCoordinator: FlowCoordinatorProtocol {
                     stateMachine.processEvent(.presentDeclineAndBlockScreen(userID: userID, roomID: roomID))
                 case .transferOwnership(let roomIdentifier):
                     handleAppRoute(.transferOwnership(roomID: roomIdentifier), animated: true)
+                case .lockApp:
+                    presentAppLockScreen()
                 }
             }
             .store(in: &cancellables)
         
         sidebarNavigationStackCoordinator.setRootCoordinator(coordinator)
+    }
+    
+    private func presentAppLockScreen() {
+        actionsSubject.send(.lockApp)
     }
     
     private func presentReportRoom(for roomID: String) async {

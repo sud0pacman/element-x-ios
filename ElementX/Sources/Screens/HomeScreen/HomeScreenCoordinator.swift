@@ -35,6 +35,7 @@ enum HomeScreenCoordinatorAction {
     case presentEncryptionResetScreen
     case presentStartChatScreen
     case logout
+    case lockApp
 }
 
 final class HomeScreenCoordinator: CoordinatorProtocol {
@@ -93,6 +94,8 @@ final class HomeScreenCoordinator: CoordinatorProtocol {
                     actionsSubject.send(.logout)
                 case .transferOwnership(let roomIdentifier):
                     actionsSubject.send(.transferOwnership(roomIdentifier: roomIdentifier))
+                case .lockApp:
+                    actionsSubject.send(.lockApp)
                 }
             }
             .store(in: &cancellables)

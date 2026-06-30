@@ -26,6 +26,7 @@ enum HomeScreenViewModelAction {
     case presentFeedbackScreen
     case presentStartChatScreen
     case logout
+    case lockApp
 }
 
 enum HomeScreenViewAction {
@@ -50,6 +51,7 @@ enum HomeScreenViewAction {
     
     case acceptInvite(roomIdentifier: String)
     case declineInvite(roomIdentifier: String)
+    case lockApp
 }
 
 enum HomeScreenRoomListMode: CustomStringConvertible {

@@ -17,6 +17,7 @@ enum UserSessionFlowCoordinatorAction {
     case clearCache
     /// Logout and disable App Lock without any confirmation. The user forgot their PIN.
     case forceLogout
+    case lockApp
 }
 
 class UserSessionFlowCoordinator: FlowCoordinatorProtocol {
@@ -254,6 +255,8 @@ class UserSessionFlowCoordinator: FlowCoordinatorProtocol {
                     hideCallScreenOverlay()
                 case .logout:
                     Task { await self.runLogoutFlow() }
+                case .lockApp:
+                    actionsSubject.send(.lockApp)
                 }
             }
             .store(in: &cancellables)

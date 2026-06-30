@@ -72,6 +72,8 @@ class AppLockFlowCoordinator: CoordinatorProtocol {
         case serviceEnabled
         /// The service has been disabled.
         case serviceDisabled
+        /// The manual app locking
+        case manualLock
     }
     
     private let stateMachine: StateMachine<State, Event>
@@ -136,6 +138,10 @@ class AppLockFlowCoordinator: CoordinatorProtocol {
         AnyView(navigationCoordinator.toPresentable())
     }
     
+    func lockManually() {
+        stateMachine.tryEvent(.manualLock)
+    }
+    
     // MARK: - State machine
     
     private func configureStateMachine() {
@@ -150,6 +156,8 @@ class AppLockFlowCoordinator: CoordinatorProtocol {
                 return .appObscured
             case (.appObscured, .didBecomeActive):
                 return .unlocked
+            case (.unlocked, .manualLock):
+                return isBiometricUnlockAvailable ? .attemptingBiometricUnlock : .attemptingPINUnlock
             case (_, .didEnterBackground):
                 return .backgrounded
             case (_, .willEnterForeground):

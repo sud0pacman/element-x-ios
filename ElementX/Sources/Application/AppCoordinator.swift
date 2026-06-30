@@ -799,6 +799,9 @@ class AppCoordinator: AppCoordinatorProtocol, AuthenticationFlowCoordinatorDeleg
                     stateMachine.processEvent(.clearCache)
                 case .forceLogout:
                     stateMachine.processEvent(.signOut(isSoft: false, disableAppLock: true))
+                case .lockApp:
+                    print("AppCoordinator: Locking app")
+                    appLockFlowCoordinator.lockManually()
                 }
             }
             .store(in: &cancellables)
